@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --sw-flame: 255 106 0;
+  --sw-flame-soft: 255 138 51;
+  --sw-flame-glow: 255 106 0;
+  --sw-ink: 6 7 11;
+  --sw-ink-2: 13 16 24;
+  --sw-mist: 255 255 255;
+  --sw-radius: 18px;
+  --sw-titlebar: 38px;
+  --sw-nowplaying: 96px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+html {
+  font-feature-settings: 'ss01', 'cv11', 'ss03';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: radial-gradient(120% 80% at 50% -10%, rgba(255, 106, 0, 0.12) 0%, rgba(6, 7, 11, 0) 60%),
+    radial-gradient(60% 60% at 100% 100%, rgba(120, 80, 255, 0.06) 0%, rgba(6, 7, 11, 0) 50%),
+    #06070b;
+  overflow: hidden;
+  user-select: none;
+}
+
+#root {
+  isolation: isolate;
+}
+
+button {
+  -webkit-app-region: no-drag;
+}
+
+input,
+textarea,
+select {
+  user-select: text;
+  -webkit-app-region: no-drag;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 106, 0, 0.45);
+  background-clip: padding-box;
+}
+
+/* Reusable utility classes */
+@layer components {
+  .glass {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+    backdrop-filter: blur(28px) saturate(140%);
+    -webkit-backdrop-filter: blur(28px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+      0 -1px 0 0 rgba(0, 0, 0, 0.4) inset,
+      0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  }
+
+  .glass-strong {
+    background: linear-gradient(180deg, rgba(20, 22, 32, 0.86), rgba(13, 16, 24, 0.94));
+    backdrop-filter: blur(36px) saturate(140%);
+    -webkit-backdrop-filter: blur(36px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-thin {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+    backdrop-filter: blur(18px) saturate(130%);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .neon-text {
+    text-shadow:
+      0 0 16px rgba(255, 106, 0, 0.55),
+      0 0 4px rgba(255, 138, 51, 0.8);
+  }
+
+  .neon-border {
+    box-shadow:
+      0 0 0 1px rgba(255, 106, 0, 0.55),
+      0 0 24px rgba(255, 106, 0, 0.35),
+      0 0 60px rgba(255, 106, 0, 0.25);
+  }
+
+  .ring-flare {
+    background:
+      radial-gradient(80% 80% at 50% 0%, rgba(255, 106, 0, 0.18) 0%, transparent 70%),
+      radial-gradient(60% 60% at 100% 100%, rgba(120, 80, 255, 0.08) 0%, transparent 60%);
+  }
+
+  .draggable {
+    -webkit-app-region: drag;
+  }
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+@layer utilities {
+  .mask-radial {
+    -webkit-mask-image: radial-gradient(80% 70% at 50% 50%, #000 60%, transparent 100%);
+    mask-image: radial-gradient(80% 70% at 50% 50%, #000 60%, transparent 100%);
+  }
+
+  .mask-fade-y {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+  }
+}
